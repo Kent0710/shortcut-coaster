@@ -6,18 +6,18 @@ import re
 import shutil
 from pathlib import Path
 
-BASE = Path("/Users/kent/Projects/hackathons/neurips-papers-2026/neural-statistical-functions")
-BEST = BASE / "best-explainer"
+CODE_DIR = Path(__file__).resolve().parent
+BEST = CODE_DIR.parent
+BASE = BEST.parent
 REPRO_CODE = BASE / "code"
 STAGING = BEST / ".hf_staging"
 SPACE_DIR = STAGING / "space"
 TRACE_DIR = STAGING / "agent_trace_dataset"
-TRANSCRIPT = Path(
-    "/Users/kent/.gemini/antigravity/brain/2dcda18f-03f5-48be-898f-12af1ac4e316/.system_generated/logs/transcript.jsonl"
-)
+TRANSCRIPT = Path.home() / ".gemini/antigravity/brain/2dcda18f-03f5-48be-898f-12af1ac4e316/.system_generated/logs/transcript.jsonl"
 
+HOME_USER_RE = re.compile(re.escape(str(Path.home())) + r"\b", re.IGNORECASE)
 PII_PATTERNS = [
-    (re.compile(r"/Users/kent\b", re.IGNORECASE), "/workspace"),
+    (HOME_USER_RE, "/workspace"),
     (re.compile(r"https?://[^\s\"'<>]*(?:list-manage\.com|mailchi\.mp|mail\.google\.com)[^\s\"'<>]*"), "[REDACTED_PERSONAL_URL]"),
     (re.compile(r"\bhf_[A-Za-z0-9]{10,}\b"), "[REDACTED_HF_TOKEN]"),
     (re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b"), "[REDACTED_GH_TOKEN]"),
@@ -36,7 +36,7 @@ def scrub_text(text: str) -> str:
 
 def verify_no_pii(root: Path) -> None:
     forbidden = [
-        (re.compile(r"/Users/kent\b", re.IGNORECASE), "home folder path"),
+        (HOME_USER_RE, "home folder path"),
         (re.compile(r"\bhf_[A-Za-z0-9]{10,}\b"), "HF token"),
         (re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "email"),
         (re.compile(r"list-manage\.com|mailchi\.mp"), "personal email claim link"),
@@ -152,6 +152,7 @@ license: mit
     trace_readme = """---
 license: mit
 tags:
+  - format:agent-traces
   - neurips-2026-ml-intern-repro
   - agent-trace
   - neural-statistical-functions

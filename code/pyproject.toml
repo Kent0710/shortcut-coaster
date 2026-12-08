@@ -3,7 +3,7 @@ name = "nsf-best-explainer"
 version = "0.1.0"
 description = "Interactive Gradio Explainer Space and PyTorch Open Artifact for Neural Statistical Functions (arXiv:2605.11327v1)"
 authors = [
-    { name = "Kent0710", email = "christiankent001@gmail.com" }
+    { name = "Kent0710" }
 ]
 requires-python = ">=3.11"
 dependencies = [

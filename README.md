@@ -1,7 +1,7 @@
 ---
 title: The Shortcut Coaster — Neural Statistical Functions
 emoji: 🎢
-colorFrom: cyan
+colorFrom: blue
 colorTo: purple
 sdk: gradio
 sdk_version: 5.0.0

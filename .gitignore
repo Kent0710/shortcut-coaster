@@ -16,4 +16,5 @@ Thumbs.db
 # Runtime Caches
 .mplconfig/
 gradio_cached_examples/
+.hf_staging/
 *.log
